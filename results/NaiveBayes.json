@@ -1,0 +1,58 @@
+[
+  {
+    "model": "NaiveBayes",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.5286666666666666,
+    "precision": 0.6312381417898323,
+    "recall": 0.5286666666666666,
+    "f1": 0.48911255500780043,
+    "settings": {
+      "alpha": 1.0,
+      "C": 1.0,
+      "style": false
+    }
+  },
+  {
+    "model": "NaiveBayes",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.7786666666666666,
+    "precision": 0.8032932207183107,
+    "recall": 0.7786666666666666,
+    "f1": 0.772397869716988,
+    "settings": {
+      "alpha": 0.1,
+      "C": 3.0,
+      "style": true
+    }
+  },
+  {
+    "model": "NaiveBayes",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.7816666666666666,
+    "precision": 0.8074542508363836,
+    "recall": 0.7816666666666666,
+    "f1": 0.7762054240497759,
+    "settings": {
+      "alpha": 0.01,
+      "C": 10.0,
+      "style": true
+    }
+  },
+  {
+    "model": "NaiveBayes",
+    "config": "D",
+    "epoch": 0,
+    "accuracy": 0.5453333333333333,
+    "precision": 0.6555235659652302,
+    "recall": 0.5453333333333333,
+    "f1": 0.5150244194862791,
+    "settings": {
+      "alpha": 0.01,
+      "C": 3.0,
+      "style": false
+    }
+  }
+]

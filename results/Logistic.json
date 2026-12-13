@@ -1,0 +1,58 @@
+[
+  {
+    "model": "Logistic",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.7663333333333333,
+    "precision": 0.7967115213638629,
+    "recall": 0.7663333333333333,
+    "f1": 0.7606178665798479,
+    "settings": {
+      "alpha": 1.0,
+      "C": 1.0,
+      "style": false
+    }
+  },
+  {
+    "model": "Logistic",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.749,
+    "precision": 0.7690941243551693,
+    "recall": 0.749,
+    "f1": 0.7413925667634361,
+    "settings": {
+      "alpha": 0.1,
+      "C": 3.0,
+      "style": true
+    }
+  },
+  {
+    "model": "Logistic",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.7463333333333333,
+    "precision": 0.772300150007201,
+    "recall": 0.7463333333333333,
+    "f1": 0.74267683402998,
+    "settings": {
+      "alpha": 0.01,
+      "C": 10.0,
+      "style": true
+    }
+  },
+  {
+    "model": "Logistic",
+    "config": "D",
+    "epoch": 0,
+    "accuracy": 0.77,
+    "precision": 0.7985746506706201,
+    "recall": 0.77,
+    "f1": 0.7650814760857655,
+    "settings": {
+      "alpha": 0.01,
+      "C": 3.0,
+      "style": false
+    }
+  }
+]

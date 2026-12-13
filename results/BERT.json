@@ -1,0 +1,242 @@
+[
+  {
+    "model": "BERT",
+    "config": "A",
+    "epoch": 1,
+    "accuracy": 0.5323333333333333,
+    "precision": 0.5170960727359887,
+    "recall": 0.5323333333333334,
+    "f1": 0.5219152479423655,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": false,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "A",
+    "epoch": 2,
+    "accuracy": 0.5276666666666666,
+    "precision": 0.5182412987349362,
+    "recall": 0.5276666666666667,
+    "f1": 0.5144244212513297,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": false,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "A",
+    "epoch": 3,
+    "accuracy": 0.528,
+    "precision": 0.5297595195384068,
+    "recall": 0.5279999999999999,
+    "f1": 0.525109034596167,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": false,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "A",
+    "epoch": 4,
+    "accuracy": 0.5216666666666666,
+    "precision": 0.5257558932274523,
+    "recall": 0.5216666666666666,
+    "f1": 0.5202985218463405,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": false,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "A",
+    "epoch": 5,
+    "accuracy": 0.538,
+    "precision": 0.5240895408069287,
+    "recall": 0.538,
+    "f1": 0.5283968501783392,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": false,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 1,
+    "accuracy": 0.741,
+    "precision": 0.7547804885810292,
+    "recall": 0.741,
+    "f1": 0.7299150091175531,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 2,
+    "accuracy": 0.7563333333333333,
+    "precision": 0.7615169109487536,
+    "recall": 0.7563333333333332,
+    "f1": 0.7408901221478481,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 3,
+    "accuracy": 0.7726666666666666,
+    "precision": 0.7760990519075776,
+    "recall": 0.7726666666666665,
+    "f1": 0.7602877572975123,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 4,
+    "accuracy": 0.7526666666666667,
+    "precision": 0.7584899846659606,
+    "recall": 0.7526666666666667,
+    "f1": 0.7383260229799644,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 5,
+    "accuracy": 0.7663333333333333,
+    "precision": 0.7705006570056757,
+    "recall": 0.7663333333333333,
+    "f1": 0.750754726851441,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "C",
+    "epoch": 1,
+    "accuracy": 0.7306666666666667,
+    "precision": 0.742188346953034,
+    "recall": 0.7306666666666667,
+    "f1": 0.721469957141974,
+    "settings": {
+      "width": 256,
+      "dropout": 0.4,
+      "lr": 0.001,
+      "style": true,
+      "layers": 3
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "C",
+    "epoch": 2,
+    "accuracy": 0.7386666666666667,
+    "precision": 0.7568516907492412,
+    "recall": 0.7386666666666667,
+    "f1": 0.7386851779071688,
+    "settings": {
+      "width": 256,
+      "dropout": 0.4,
+      "lr": 0.001,
+      "style": true,
+      "layers": 3
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "C",
+    "epoch": 3,
+    "accuracy": 0.7596666666666667,
+    "precision": 0.767928949006151,
+    "recall": 0.7596666666666666,
+    "f1": 0.7525528907947021,
+    "settings": {
+      "width": 256,
+      "dropout": 0.4,
+      "lr": 0.001,
+      "style": true,
+      "layers": 3
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "C",
+    "epoch": 4,
+    "accuracy": 0.759,
+    "precision": 0.7625547677564092,
+    "recall": 0.759,
+    "f1": 0.742763960599908,
+    "settings": {
+      "width": 256,
+      "dropout": 0.4,
+      "lr": 0.001,
+      "style": true,
+      "layers": 3
+    }
+  },
+  {
+    "model": "BERT",
+    "config": "C",
+    "epoch": 5,
+    "accuracy": 0.75,
+    "precision": 0.7665283690278635,
+    "recall": 0.75,
+    "f1": 0.7450210701236432,
+    "settings": {
+      "width": 256,
+      "dropout": 0.4,
+      "lr": 0.001,
+      "style": true,
+      "layers": 3
+    }
+  }
+]

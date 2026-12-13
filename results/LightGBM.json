@@ -1,0 +1,53 @@
+[
+  {
+    "model": "LightGBM",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.714,
+    "precision": 0.7260058664939285,
+    "recall": 0.7140000000000001,
+    "f1": 0.6958958151987217,
+    "settings": {
+      "n_estimators": 80,
+      "n_jobs": 4,
+      "random_state": 440,
+      "num_leaves": 15,
+      "learning_rate": 0.1,
+      "verbosity": -1
+    }
+  },
+  {
+    "model": "LightGBM",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.7223333333333334,
+    "precision": 0.7314394769302517,
+    "recall": 0.7223333333333333,
+    "f1": 0.7022898805017898,
+    "settings": {
+      "n_estimators": 160,
+      "n_jobs": 4,
+      "random_state": 440,
+      "num_leaves": 31,
+      "learning_rate": 0.08,
+      "verbosity": -1
+    }
+  },
+  {
+    "model": "LightGBM",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.718,
+    "precision": 0.7325486350888476,
+    "recall": 0.718,
+    "f1": 0.7015908666366051,
+    "settings": {
+      "n_estimators": 220,
+      "n_jobs": 4,
+      "random_state": 440,
+      "num_leaves": 15,
+      "learning_rate": 0.06,
+      "verbosity": -1
+    }
+  }
+]

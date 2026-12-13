@@ -1,0 +1,76 @@
+[
+  {
+    "model": "Ensemble",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.822,
+    "precision": 0.844168851010334,
+    "recall": 0.822,
+    "f1": 0.8213660491620733,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "TunedBERT",
+        "Logistic"
+      ],
+      "method": "arithmetic"
+    }
+  },
+  {
+    "model": "Ensemble",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.7953333333333333,
+    "precision": 0.8094381768828822,
+    "recall": 0.7953333333333333,
+    "f1": 0.7936300455682971,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "Logistic",
+        "BERT",
+        "BiLSTM",
+        "Surprisal"
+      ],
+      "method": "arithmetic"
+    }
+  },
+  {
+    "model": "Ensemble",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.785,
+    "precision": 0.8011884271081121,
+    "recall": 0.7850000000000001,
+    "f1": 0.7832988929429087,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "Logistic",
+        "BERT",
+        "BiLSTM",
+        "Surprisal"
+      ],
+      "method": "geometric"
+    }
+  },
+  {
+    "model": "Ensemble",
+    "config": "D",
+    "epoch": 0,
+    "accuracy": 0.8043333333333333,
+    "precision": 0.8174953037237772,
+    "recall": 0.8043333333333332,
+    "f1": 0.8052677871422514,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "TunedBERT",
+        "Logistic",
+        "BERT",
+        "BiLSTM"
+      ],
+      "method": "geometric"
+    }
+  }
+]

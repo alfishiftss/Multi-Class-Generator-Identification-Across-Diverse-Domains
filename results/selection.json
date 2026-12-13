@@ -1,0 +1,234 @@
+{
+  "RandomForest": {
+    "model": "RandomForest",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.724,
+    "precision": 0.7001050156885408,
+    "recall": 0.7239999999999999,
+    "f1": 0.6898715633666322,
+    "settings": {
+      "n_estimators": 200,
+      "n_jobs": 4,
+      "random_state": 440,
+      "max_depth": null,
+      "min_samples_leaf": 1
+    }
+  },
+  "Logistic": {
+    "model": "Logistic",
+    "config": "D",
+    "epoch": 0,
+    "accuracy": 0.77,
+    "precision": 0.7985746506706201,
+    "recall": 0.77,
+    "f1": 0.7650814760857655,
+    "settings": {
+      "alpha": 0.01,
+      "C": 3.0,
+      "style": false
+    }
+  },
+  "NaiveBayes": {
+    "model": "NaiveBayes",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.7816666666666666,
+    "precision": 0.8074542508363836,
+    "recall": 0.7816666666666666,
+    "f1": 0.7762054240497759,
+    "settings": {
+      "alpha": 0.01,
+      "C": 10.0,
+      "style": true
+    }
+  },
+  "SimpleRNN": {
+    "model": "SimpleRNN",
+    "config": "C",
+    "epoch": 4,
+    "accuracy": 0.726,
+    "precision": 0.748074341128016,
+    "recall": 0.726,
+    "f1": 0.7216809817892383,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  "GRU": {
+    "model": "GRU",
+    "config": "B",
+    "epoch": 4,
+    "accuracy": 0.7346666666666667,
+    "precision": 0.7661953068217833,
+    "recall": 0.7346666666666666,
+    "f1": 0.7369999870719095,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  "LSTM": {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 4,
+    "accuracy": 0.732,
+    "precision": 0.7522618215291496,
+    "recall": 0.7319999999999999,
+    "f1": 0.7270693887858055,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  "BiSimpleRNN": {
+    "model": "BiSimpleRNN",
+    "config": "C",
+    "epoch": 3,
+    "accuracy": 0.746,
+    "precision": 0.7625867805659866,
+    "recall": 0.746,
+    "f1": 0.7451015060502812,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  "BiGRU": {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 3,
+    "accuracy": 0.743,
+    "precision": 0.7612419071976656,
+    "recall": 0.743,
+    "f1": 0.740840892100849,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  "BiLSTM": {
+    "model": "BiLSTM",
+    "config": "C",
+    "epoch": 5,
+    "accuracy": 0.7486666666666667,
+    "precision": 0.78571540760255,
+    "recall": 0.7486666666666667,
+    "f1": 0.7555143806788864,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  "BERT": {
+    "model": "BERT",
+    "config": "B",
+    "epoch": 3,
+    "accuracy": 0.7726666666666666,
+    "precision": 0.7760990519075776,
+    "recall": 0.7726666666666665,
+    "f1": 0.7602877572975123,
+    "settings": {
+      "width": 128,
+      "dropout": 0.25,
+      "lr": 0.002,
+      "style": true,
+      "layers": 1
+    }
+  },
+  "LightGBM": {
+    "model": "LightGBM",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.7223333333333334,
+    "precision": 0.7314394769302517,
+    "recall": 0.7223333333333333,
+    "f1": 0.7022898805017898,
+    "settings": {
+      "n_estimators": 160,
+      "n_jobs": 4,
+      "random_state": 440,
+      "num_leaves": 31,
+      "learning_rate": 0.08,
+      "verbosity": -1
+    }
+  },
+  "Surprisal": {
+    "model": "Surprisal",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.711,
+    "precision": 0.7344491830315606,
+    "recall": 0.711,
+    "f1": 0.6994712771815198,
+    "settings": {
+      "n_estimators": 160,
+      "num_leaves": 31,
+      "learning_rate": 0.08,
+      "n_jobs": 4,
+      "random_state": 440,
+      "verbosity": -1
+    }
+  },
+  "TunedBERT": {
+    "model": "TunedBERT",
+    "config": "B",
+    "epoch": 1,
+    "accuracy": 0.766,
+    "precision": 0.7959120973548458,
+    "recall": 0.766,
+    "f1": 0.7703341724560796,
+    "settings": {
+      "lr": 3e-05,
+      "dropout": 0.15,
+      "style": true
+    }
+  },
+  "Ensemble": {
+    "model": "Ensemble",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.822,
+    "precision": 0.844168851010334,
+    "recall": 0.822,
+    "f1": 0.8213660491620733,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "TunedBERT",
+        "Logistic"
+      ],
+      "method": "arithmetic"
+    }
+  },
+  "BatchPrior": {
+    "model": "BatchPrior",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.8446666666666667,
+    "precision": 0.8463986423559599,
+    "recall": 0.8446666666666666,
+    "f1": 0.84269865775367,
+    "settings": {
+      "members": [
+        "NaiveBayes",
+        "TunedBERT",
+        "Logistic"
+      ],
+      "method": "arithmetic"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+### Findings on the 18,000 essays
+
+- **Random Forest** has the best single-document macro F1 (70.32%) and Naive Bayes the lowest (55.55%). Surprisal has the highest single-document accuracy (73.42%) and macro precision (77.96%). It identifies only 44 of 3,000 Cohere essays. This explains why its macro F1 trails the forest.
+- **Validation rank does not survive the domain change.** Naive Bayes labels 2,998 Cohere essays as Davinci. Both classes often start with whitespace in reviews. Their essay medians coincide at 386 words, and Davinci's leading whitespace rate falls from 99% to zero. These shifts make a training shortcut plausible. They cannot establish a causal explanation.
+- **The ensemble gain depends on the comparator.** The independent ensemble improves over its best member on test F1 but trails the forest. The equal-prior variant reaches 74.07% accuracy, 74.30% macro precision and 73.97% macro F1. Relative to the official baseline it gains 1.38 F1 points and loses 0.54 accuracy points. Its batch assumption limits comparability.
+- **The published winner remains ahead.** AISPACE reported 90.85% accuracy and 90.84% macro F1. See [Wang et al., Table 11](https://aclanthology.org/2024.semeval-1.279.pdf). No test result was used to revise the selected configurations.

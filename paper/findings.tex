@@ -1,0 +1,68 @@
+\twocolumn[{
+\section{Results on unseen essays}
+\centering
+{\small\setlength{\tabcolsep}{5.4pt}\input{test_table}}
+\capline{\textbf{Table 1.} Percentages for 18,000 essays, ordered by test macro F1 within the independent models. Prec., recall and F1 are macro averages. The final row uses the unlabeled batch. Confidence intervals are for accuracy. Selection used development scores only.}
+}]
+\subsection{Evaluation protocol}
+For each class, precision measures the fraction of predictions for that class that are correct. Recall measures the fraction of its true instances recovered. We compute the harmonic mean of these quantities per class, assigning zero for undefined scores, and average the six F1 values. Each test class contains 3,000 examples. Consequently, macro recall equals accuracy and weighted F1 equals macro F1. The different F1 and accuracy rankings in Table 1 still matter.
+
+The accuracy intervals use 1,000 bootstrap samples of 18,000 rows drawn with replacement. Each draw uses the same indices for all models. This preserves the pairing of easy and hard examples. The intervals condition on fixed predictions. They omit variation across random seeds and the dependence of related essays. For BatchPrior they also condition on the original batch adjustment.
+
+\subsection{Rank reversals}
+The highest single-document macro F1 comes from Random Forest (70.32), followed by Surprisal (68.48). The latter leads on both accuracy (73.42) and macro precision (77.96). Within the ten required architectures, the forest leads all three of these measures. Naive Bayes finishes last in accuracy and F1 despite winning the base-model comparison on reviews.
+
+One explanation for the reversal is that the review genre rewards a narrow set of feature combinations. Strong regularities in the way a review begins or ends can become misleading in an essay. The forest's different threshold combinations preserve more coverage for a difficult generator. Section 7 locates that advantage in the error counts.
+
+The frozen BERT classifier leads the other neural systems on essay F1. Updating the final block improves review F1 by 1.00 point over the frozen version, yet loses 8.37 points on essays. More adaptation to the training genres did not guarantee better transfer. The pooling heads, training duration and learning rates also differ, so this gap cannot be attributed to freezing alone.
+
+\subsection{Does the ensemble help?}
+The three leading base models on reviews were Naive Bayes, TunedBERT and Logistic. Averaging their probabilities increased validation F1 from 77.62 to 82.14. On essays it reaches 60.63, above the strongest of these three members at 57.37. Its paired accuracy gain over Naive Bayes is 5.76 points with a 95\% interval of 5.19 to 6.27 points.
+
+This comparison has a limit. The ensemble remains 9.69 F1 points behind the forest. Selecting several models on a single development genre can favor classifiers with similar blind spots.
+
+The alternative five-member pools also fell short on validation. Arithmetic averaging gave 79.36 F1 for the diverse pool and geometric averaging gave 78.33. A geometric mean penalizes a class if even one member assigns it a very small probability. That behavior can be costly when different document genres change how confidently the individual classifiers predict.
+
+\twocolumn[{
+\section{Error analysis}
+\centering
+\fig{.89}{extremes}
+\capline{\textbf{Figure 4.} Highest and lowest single-document macro F1. Rows are true sources. Counts use Hu (Human), Ch (ChatGPT), Co (Cohere), Da (Davinci), Bl (BLOOMz) and Do (Dolly). Each row sums to 3,000.}
+}]
+\subsection{One confusion dominates}
+The Naive Bayes result looks less surprising when we inspect the Cohere row. It sends 2,998 of those essays to Davinci and the other two to Human and ChatGPT. Its Cohere recall is zero. The forest recovers 874 Cohere essays and assigns 1,558 to Davinci. It seldom predicts Cohere for another class, yielding 97.44\% precision alongside 29.13\% recall. Both numbers are needed to interpret that prediction.
+
+The training median lengths for Cohere and Davinci differ by 77 words. On essays both medians are 386 words. Leading whitespace is present in 99\% of Davinci reviews but absent from all Davinci essays. Meanwhile, trailing whitespace occurs in 99.57\% of Cohere essays compared with just 0.14\% of Cohere training examples. These observations describe a shift in the available clues. They do not prove the cause of any particular prediction.
+
+\subsection{Why precision can hide a failure}
+Surprisal predicts Cohere for only 60 essays. It gets 44 of those right, or 73.33\% precision. Yet this recovers only 1.47\% of the class. By contrast, it correctly recovers 2,999 BLOOMz examples and 2,871 Dolly examples. This imbalance explains its strong accuracy and weaker macro F1.
+
+Adding reference-model signals to LightGBM changes essay F1 from 67.22 to 68.48 under the same B configuration. The largest gain in the Human row is from 1,844 to 2,042 correct decisions. The features include token counts as well as loss and rank statistics. We cannot assign the improvement exclusively to token predictability.
+
+\subsection{What happens to human writers?}
+The forest labels 1,168 human essays as Dolly, while only 1,357 receive the correct human label. The two classes have similar test medians, 380 and 359 words, with broad overlapping ranges. The forest can recover almost every Dolly essay while still causing substantial harm if an evaluator treats a Dolly prediction as proof of machine use.
+
+The standard ensemble makes a related mistake. It assigns 1,412 human essays to Dolly and identifies only four Cohere essays correctly. Averaging helps when members make different errors. Three models with similar mistakes can simply reinforce them.
+
+One practical consequence is that reviewing the overall evaluation score is insufficient. For the forest, the human false-positive rate under a binary machine-versus-human interpretation is 54.77\%. That is the fraction of genuine human essays that would be flagged if a reviewer treated every nonhuman label as evidence of machine authorship.
+
+\twocolumn[{
+\section{Robustness and interpretation}
+\centering
+\fig{.72}{comparison}
+\capline{\textbf{Figure 5.} Single-document test macro F1 on a common scale. The highest score is highlighted. The batch-adjusted model is excluded because it needs other documents at inference time.}
+}]
+\subsection{A formatting stress test}
+We simulated an application trimming pasted text by setting the seven boundary measurements to zero in the fitted style-only models. Interior features already use stripped text. This is an inference intervention, distinct from retraining after a column removal.
+
+Of the forest's 18,000 predictions, 3,125 change. Its macro F1 falls from 70.32 to 61.37, while LightGBM moves from 67.22 to 66.66. On reviews, the corresponding forest decline is even larger, from 68.99 to 50.38. A harmless edit to the boundaries can change an attribution without changing any words. The result limits how confidently these models can be used outside the benchmark.
+
+\subsection{A separate batch assumption}
+The organizers constructed balanced evaluation splits. As an additional experiment, we alternately normalize the columns and rows of the ensemble probability matrix for 100 iterations, starting with a small positive floor. The adjustment encourages equal total probability per class. It uses no individual test labels, but predictions depend on the other documents. It does not enforce exactly 3,000 hard decisions per class.
+
+The batch version recovers 1,148 Cohere essays, up from four, but loses 889 correct Davinci predictions. Overall accuracy reaches 74.07\% and macro F1 reaches 73.97. Against the shared-task baseline, accuracy is 0.54 points lower and F1 is 1.38 points higher. The winning system remains ahead by 16.78 accuracy points \citep{task}. These results provide no evidence of a new record.
+
+\section{Conclusion}
+Our strongest review classifier was the weakest on essays. The more useful distinction was which classes each model could still recover after a genre change. The forest retained more Cohere coverage than its single-document competitors, while boosted trees with reference features recovered more human essays. No result justifies automated misconduct decisions.
+
+We used one seed and a single development domain. Future work should rotate held-out training genres, test multiple seeds and introduce trimming as a training augmentation. A new essay collection would be necessary to assess those changes independently. A practical system should also learn to abstain when an author is outside the six known classes.

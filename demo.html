@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document attribution | CSE440</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f9;color:#17344c;font:16px/1.5 system-ui;margin:0}
+main{max-width:1030px;margin:7vh auto;padding:24px}header{color:#007975;letter-spacing:2px;font-weight:700;font-size:13px}
+h1{font:500 clamp(35px,5vw,58px)/1.12 Georgia;margin:15px 0}
+section{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:32px}article,form{padding:25px;background:white;border:1px solid #d5e1e6;border-radius:12px}
+textarea,select,button{font:inherit;border:1px solid #c1cfd5;border-radius:6px;padding:10px;color:inherit;width:100%;margin:8px 0 16px}textarea{resize:vertical}button{cursor:pointer;background:#007975;color:white;font-weight:600;margin:0}button:disabled{opacity:.6}label,strong{font-weight:650}p,small{color:#516679}progress{accent-color:#007975;width:100%;height:13px;display:block;margin:4px 0 17px}b{float:right}footer{margin:24px 0;font-size:14px;color:#516679}@media(max-width:760px){section{grid-template-columns:1fr}}
+</style>
+<main><header>CSE440 &nbsp; / &nbsp; NLP LAB</header><h1>Who wrote this document?</h1>
+<p>Compare six possible sources for an English passage. Processing stays on this computer.</p>
+<section><form><label>Document<textarea rows="9" required placeholder="Paste the original text with its line breaks."></textarea></label>
+<label>Model<select><!--models--></select></label><button>Estimate source</button></form>
+<article><strong>Source scores</strong><p id="note" aria-live="polite">Enter a passage to see the ranking. First use of a neural model may take a moment.</p><div id="bars"></div></article></section>
+<footer>Research demo only. These scores are uncalibrated. The model must choose among six sources even for unfamiliar text. Never use a prediction as evidence of misconduct.</footer></main>
+<script>
+const q=s=>document.querySelector(s)
+q('form').onsubmit=async e=>{
+ e.preventDefault()
+ const note=q('#note'), bars=q('#bars'), button=q('button')
+ bars.replaceChildren()
+ button.disabled=true
+ note.textContent='Scoring locally…'
+ try{
+  const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:q('textarea').value,model:q('select').value})})
+  if(!response.ok)throw new Error()
+  const data=await response.json()
+  note.textContent='Ranked by model score'
+  for(const [label,value] of Object.entries(data).sort((a,b)=>b[1]-a[1])){
+   const pct=document.createElement('b'), bar=document.createElement('progress')
+   pct.textContent=(value*100).toFixed(1)+'%'
+   bar.value=value
+   bar.setAttribute('aria-label',label)
+   bars.append(pct,label,bar)
+  }
+ }catch{note.textContent='Unable to score. Check the passage and local server.'}
+ button.disabled=false
+}
+</script></html>

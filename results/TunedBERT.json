@@ -1,0 +1,44 @@
+[
+  {
+    "model": "TunedBERT",
+    "config": "A",
+    "epoch": 1,
+    "accuracy": 0.532,
+    "precision": 0.5795672783048459,
+    "recall": 0.532,
+    "f1": 0.5008542201643761,
+    "settings": {
+      "lr": 3e-05,
+      "dropout": 0.15,
+      "style": false
+    }
+  },
+  {
+    "model": "TunedBERT",
+    "config": "B",
+    "epoch": 1,
+    "accuracy": 0.766,
+    "precision": 0.7959120973548458,
+    "recall": 0.766,
+    "f1": 0.7703341724560796,
+    "settings": {
+      "lr": 3e-05,
+      "dropout": 0.15,
+      "style": true
+    }
+  },
+  {
+    "model": "TunedBERT",
+    "config": "C",
+    "epoch": 1,
+    "accuracy": 0.7453333333333333,
+    "precision": 0.7780845374730386,
+    "recall": 0.7453333333333333,
+    "f1": 0.7512090572604636,
+    "settings": {
+      "lr": 0.0001,
+      "dropout": 0.3,
+      "style": true
+    }
+  }
+]

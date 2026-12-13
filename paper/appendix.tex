@@ -1,0 +1,41 @@
+\onecolumn
+\section{Manual tuning ledger}
+Each cell gives development accuracy / macro F1 / selected epoch. Scores are percentages. Bold indicates the retained configuration. A dash in the epoch position means that the estimator was fitted once for that setting. The notebook also contains validation precision and recall and the full epoch log.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\input{trial_table}
+\end{center}
+\subsection{Configuration key}
+
+\paragraph{Logistic and NaiveBayes.} A uses lexical features with $C=1$ and smoothing $\alpha=1$. B adds style with $C=3$, $\alpha=0.10$. C keeps style and uses $C=10$, $\alpha=0.01$. D drops style with $C=3$, $\alpha=0.01$. Only $C$ applies to logistic regression. Only $\alpha$ applies to multinomial naive Bayes. Logistic regression uses L-BFGS with at most 350 iterations.
+
+\paragraph{RandomForest.} For A, B and C respectively, (trees, maximum depth, minimum leaf size) are (90, 12, 8), (150, 24, 2) and (200, unrestricted, 1). The split criterion is Gini impurity.
+
+\paragraph{LightGBM and Surprisal.} Both use (iterations, leaves, learning rate) of (80, 15, 0.10), (160, 31, 0.08) and (220, 15, 0.06). Table entries use the same settings on different feature matrices.
+
+\paragraph{All six recurrent networks.} A uses width 32 per direction, dropout 0.20, learning rate 0.004 and Word2Vec alone. B adds the style branch. C keeps the style branch, increases width to 64 and dropout to 0.35, and reduces the learning rate to 0.003. Pooling, batch size and epoch budget are held constant.
+
+\paragraph{BERT.} A uses layer 12, a 128-unit projection, dropout 0.25 and rate 0.002. B adds style. C uses layers 4, 8 and 12, a 256-unit projection, style, dropout 0.40 and rate 0.001. For TunedBERT, A updates the last block at $3\times10^{-5}$ with dropout 0.15. B adds style. C uses style, $10^{-4}$ and dropout 0.30.
+
+\paragraph{Ensemble and BatchPrior.} A averages NaiveBayes, TunedBERT and Logistic. B averages NaiveBayes, Logistic, BERT, BiLSTM and Surprisal. C takes a normalized geometric mean over B's members. D takes a normalized geometric mean over the five highest validation base models, namely A's members plus BERT and BiLSTM. BatchPrior applies the same four pools with an additional equal-mass constraint.
+
+\clearpage
+\section{Confusion matrices}
+\input{matrix_pages}
+\clearpage
+\section{Class-level test results}
+\newcommand{\pairtables}[2]{\begin{center}\small\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering\input{#1}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering\input{#2}\end{minipage}
+\end{center}}
+Precision (P), recall (R) and F1 are percentages. N gives the number of true instances. Equal support makes the weighted and macro averages coincide. Overall accuracy is in Table 1.
+\pairtables{classes00}{classes01}
+\clearpage
+\section*{Class-level test results continued}
+\pairtables{classes10}{classes11}
+\subsection*{Reproduction notes}
+The supplied notebook reads the training records and recomputes the test scores from archived predictions. The code bundle contains the manual settings, source checksums and selected epoch for each model. A separate command creates a new experiment directory before fitting. This keeps later development trials separate from the original comparison.
+
+Training used an RTX 3050 laptop GPU with 4 GB of memory. We used scikit-learn \citep{sklearn}, PyTorch \citep{torch} and Transformers \citep{hf}. Figures use Matplotlib \citep{mpl} and WordCloud \citep{cloud}. The dependency file records package versions. A fixed seed does not guarantee identical numerical results across GPU kernels.
+
+\paragraph{Assistance disclosure.} AI assistance was used for implementation, experimental analysis and manuscript drafting. The training records, per-document probabilities, validation decisions and fixed-checkpoint diagnostics accompany this report for verification.

@@ -1,0 +1,17 @@
+.venv/
+.github/modernize/.runtime/
+__pycache__/
+.ipynb_checkpoints/
+tmp/
+assets/
+models/
+cache/
+data/
+*.log
+*.blg
+*.aux
+*.bbl
+*.out
+*.zip
+.env
+paper/*.pdf

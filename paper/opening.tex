@@ -1,0 +1,21 @@
+\begin{abstract}
+Can a classifier identify the source of an English document after the genre changes twice? We study six-way attribution on SemEval-2024 Task 8B, training on four domains, selecting models on reviews and evaluating them on essays. We compare sparse lexical models, Word2Vec recurrent networks, BERT and boosted trees. On reviews, removing explicit length measures improves a style classifier by 1.60 macro F1 points. Trimming outer whitespace instead costs 2.68 points. On essays, Random Forest leads single-document macro F1 at 70.32. A separate batch method reaches 73.97 by assuming equal class frequencies. The validation winner among individual models ranks last on test. We trace that reversal to class-specific errors and show that trimming text changes 3,125 of the forest's 18,000 decisions.
+\end{abstract}
+
+\section{Introduction}
+
+Two versions of a document can read identically to a person and give different signals to a classifier. A leading newline might survive an API call but disappear when someone pastes the text into a form. A detector that learns this distinction can appear to recognize an author when it has learned a detail of collection.
+
+Our task assigns one of six labels to a complete document. Human is one class. The other five identify the generator that produced the text. This makes a confident machine prediction insufficient. A system must also distinguish models that often follow the same prompt and use similar vocabulary.
+
+A practical use is auditing the composition of a text collection before training another model. If a pipeline unexpectedly imports many outputs from a single generator, a researcher can inspect those records and trace the ingestion process. That use tolerates uncertainty in individual examples. A disciplinary accusation against a writer does not.
+
+We ask three questions. Which representation transfers best from reviews to essays? When does a model benefit from explicit formatting and length information? Finally, can models with different errors compensate for one another without assuming a known class distribution at deployment?
+
+\section{Related work}
+
+\citet{task} compared 70 systems on the multi-way track. Their Table 11 reports 74.61\% accuracy and 72.59 macro F1 for the baseline. AISPACE obtained 90.85\% accuracy and 90.84 macro F1 using a class-sensitive ensemble. We use those published results as historical reference points. Training budgets and auxiliary resources differ across systems.
+
+A complementary line of research studies how readily a reference language model predicts each token. \citet{gltr} examined token ranks to help people inspect generated text. We aggregate similar evidence into document features and compare the resulting trees with trees trained on style alone. This comparison asks whether local predictability adds information beyond punctuation and repetition.
+
+Our design also compares three ways of representing context. TF-IDF summarizes lexical evidence over the full document \citep{ir}. Word2Vec learns a context-independent vector for each token \citep{w2v}. BERT conditions its representation on surrounding text \citep{bert}. Contextualization can help with local fluency, but the representation may also capture topics specific to each domain.

@@ -1,0 +1,7 @@
+split,source,Human,ChatGPT,Cohere,Davinci,BLOOMz,Dolly
+train,arxiv,2998,3000,3000,2999,3000,3000
+train,reddit,3000,3000,3000,3000,2999,3000
+train,wikihow,2999,3000,3000,3000,3000,3000
+train,wikipedia,3000,2995,2336,3000,2999,2702
+dev,peerread,500,500,500,500,500,500
+test,,3000,3000,3000,3000,3000,3000

@@ -1,0 +1,227 @@
+[
+  {
+    "model": "LSTM",
+    "config": "A",
+    "epoch": 1,
+    "accuracy": 0.6633333333333333,
+    "precision": 0.721665411568667,
+    "recall": 0.6633333333333333,
+    "f1": 0.6677357640299134,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "A",
+    "epoch": 2,
+    "accuracy": 0.679,
+    "precision": 0.7387740589630941,
+    "recall": 0.6789999999999999,
+    "f1": 0.6856067107925502,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "A",
+    "epoch": 3,
+    "accuracy": 0.709,
+    "precision": 0.7452767368054946,
+    "recall": 0.7090000000000001,
+    "f1": 0.7053397473133329,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "A",
+    "epoch": 4,
+    "accuracy": 0.6453333333333333,
+    "precision": 0.76455602298301,
+    "recall": 0.6453333333333333,
+    "f1": 0.6515151642926914,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "A",
+    "epoch": 5,
+    "accuracy": 0.667,
+    "precision": 0.7573012880927797,
+    "recall": 0.6669999999999999,
+    "f1": 0.6658080612284469,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "B",
+    "epoch": 1,
+    "accuracy": 0.7056666666666667,
+    "precision": 0.7324035173496662,
+    "recall": 0.7056666666666668,
+    "f1": 0.6985559838692144,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "B",
+    "epoch": 2,
+    "accuracy": 0.7356666666666667,
+    "precision": 0.7379581788766044,
+    "recall": 0.7356666666666666,
+    "f1": 0.7187763206950436,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "B",
+    "epoch": 3,
+    "accuracy": 0.7073333333333334,
+    "precision": 0.7329796834019335,
+    "recall": 0.7073333333333333,
+    "f1": 0.7055208660378988,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "B",
+    "epoch": 4,
+    "accuracy": 0.7076666666666667,
+    "precision": 0.7489667243960527,
+    "recall": 0.7076666666666668,
+    "f1": 0.7112020842238821,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "B",
+    "epoch": 5,
+    "accuracy": 0.7223333333333334,
+    "precision": 0.7511933612514491,
+    "recall": 0.7223333333333334,
+    "f1": 0.7245430032170931,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 1,
+    "accuracy": 0.695,
+    "precision": 0.7394410175332329,
+    "recall": 0.695,
+    "f1": 0.6989512161159418,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 2,
+    "accuracy": 0.724,
+    "precision": 0.7323277649449418,
+    "recall": 0.7240000000000001,
+    "f1": 0.711532995023907,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 3,
+    "accuracy": 0.7223333333333334,
+    "precision": 0.7471234586677298,
+    "recall": 0.7223333333333333,
+    "f1": 0.7216009625965166,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 4,
+    "accuracy": 0.732,
+    "precision": 0.7522618215291496,
+    "recall": 0.7319999999999999,
+    "f1": 0.7270693887858055,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "LSTM",
+    "config": "C",
+    "epoch": 5,
+    "accuracy": 0.7213333333333334,
+    "precision": 0.7596799853164519,
+    "recall": 0.7213333333333333,
+    "f1": 0.7244969533944651,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  }
+]

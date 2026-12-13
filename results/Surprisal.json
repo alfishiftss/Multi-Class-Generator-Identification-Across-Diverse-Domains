@@ -1,0 +1,53 @@
+[
+  {
+    "model": "Surprisal",
+    "config": "A",
+    "epoch": 0,
+    "accuracy": 0.7056666666666667,
+    "precision": 0.7263691972551206,
+    "recall": 0.7056666666666667,
+    "f1": 0.6916897874288083,
+    "settings": {
+      "n_estimators": 80,
+      "num_leaves": 15,
+      "learning_rate": 0.1,
+      "n_jobs": 4,
+      "random_state": 440,
+      "verbosity": -1
+    }
+  },
+  {
+    "model": "Surprisal",
+    "config": "B",
+    "epoch": 0,
+    "accuracy": 0.711,
+    "precision": 0.7344491830315606,
+    "recall": 0.711,
+    "f1": 0.6994712771815198,
+    "settings": {
+      "n_estimators": 160,
+      "num_leaves": 31,
+      "learning_rate": 0.08,
+      "n_jobs": 4,
+      "random_state": 440,
+      "verbosity": -1
+    }
+  },
+  {
+    "model": "Surprisal",
+    "config": "C",
+    "epoch": 0,
+    "accuracy": 0.7083333333333334,
+    "precision": 0.7341231100539155,
+    "recall": 0.7083333333333334,
+    "f1": 0.6974719594991616,
+    "settings": {
+      "n_estimators": 220,
+      "num_leaves": 15,
+      "learning_rate": 0.06,
+      "n_jobs": 4,
+      "random_state": 440,
+      "verbosity": -1
+    }
+  }
+]

@@ -1,0 +1,43 @@
+\begin{tabular}{lrrrr}\toprule
+Label & P & R & F1 & N \\
+\midrule
+\multicolumn{5}{l}{\textbf{BatchPrior}} \\
+Human & 69.74 & 68.90 & 69.32 & 3000 \\
+ChatGPT & 97.40 & 86.00 & 91.34 & 3000 \\
+Cohere & 45.61 & 38.27 & 41.62 & 3000 \\
+Davinci & 52.75 & 62.60 & 57.26 & 3000 \\
+BLOOMz & 99.30 & 99.40 & 99.35 & 3000 \\
+Dolly & 80.98 & 89.27 & 84.92 & 3000 \\
+macro avg & 74.30 & 74.07 & 73.97 & 18000 \\
+weighted avg & 74.30 & 74.07 & 73.97 & 18000 \\
+\midrule
+\multicolumn{5}{l}{\textbf{RandomForest}} \\
+Human & 54.52 & 45.23 & 49.44 & 3000 \\
+ChatGPT & 87.12 & 92.67 & 89.81 & 3000 \\
+Cohere & 97.44 & 29.13 & 44.86 & 3000 \\
+Davinci & 53.56 & 71.20 & 61.13 & 3000 \\
+BLOOMz & 89.44 & 99.97 & 94.41 & 3000 \\
+Dolly & 71.36 & 97.10 & 82.26 & 3000 \\
+macro avg & 75.57 & 72.55 & 70.32 & 18000 \\
+weighted avg & 75.57 & 72.55 & 70.32 & 18000 \\
+\midrule
+\multicolumn{5}{l}{\textbf{Surprisal}} \\
+Human & 92.52 & 68.07 & 78.43 & 3000 \\
+ChatGPT & 83.08 & 93.10 & 87.80 & 3000 \\
+Cohere & 73.33 & 1.47 & 2.88 & 3000 \\
+Davinci & 43.87 & 82.23 & 57.21 & 3000 \\
+BLOOMz & 95.00 & 99.97 & 97.42 & 3000 \\
+Dolly & 79.97 & 95.70 & 87.13 & 3000 \\
+macro avg & 77.96 & 73.42 & 68.48 & 18000 \\
+weighted avg & 77.96 & 73.42 & 68.48 & 18000 \\
+\midrule
+\multicolumn{5}{l}{\textbf{LightGBM}} \\
+Human & 87.56 & 61.47 & 72.23 & 3000 \\
+ChatGPT & 82.80 & 93.57 & 87.86 & 3000 \\
+Cohere & 76.06 & 1.80 & 3.52 & 3000 \\
+Davinci & 43.74 & 81.43 & 56.91 & 3000 \\
+BLOOMz & 89.95 & 99.97 & 94.70 & 3000 \\
+Dolly & 81.67 & 95.67 & 88.12 & 3000 \\
+macro avg & 76.96 & 72.32 & 67.22 & 18000 \\
+weighted avg & 76.96 & 72.32 & 67.22 & 18000 \\
+\bottomrule\end{tabular}

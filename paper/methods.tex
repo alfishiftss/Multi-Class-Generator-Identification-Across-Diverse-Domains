@@ -1,0 +1,64 @@
+\twocolumn[{
+\section{Data and exploratory analysis}
+\centering
+\fig{.93}{corpus}
+\capline{\textbf{Figure 1.} Training support, median whitespace-delimited word count and share starting with whitespace. Overlapping markers indicate similar values. PeerRead has exactly 500 examples per class.}
+\fig{.89}{clouds}
+\capline{\textbf{Figure 2.} Frequent training words after removing English stop words for display only. Each cloud scales the 23 largest counts independently. Color is decorative.}
+}]
+\subsection{A change of genre at each split}
+We use the Subtask B Parquet mirror \citep{mirror} and retain the official partitions. The 71,027 training documents come from arXiv, Reddit, wikiHow and Wikipedia. Validation consists of 3,000 PeerRead reviews. The 18,000 test documents are OUTFOX essays according to Table 3 of \citet{task}. All test source fields in the mirror are null. The model, source and row identifier fields never enter the predictors.
+
+The largest training class is only 1.06 times the smallest. We keep all observations and use unweighted losses. A few words such as \emph{use} and \emph{make} are prominent for several authors. Counting such words in isolation would be a weak way to distinguish their sources.
+
+\subsection{Quality checks}
+The 92,027 records have complete text and labels with no blank documents. Training and validation contain no exact repetitions. Test has one excess exact copy. After lowercasing and collapsing whitespace, the counts of excess copies are 0, 47 and 101 respectively. No normalized key crosses splits or has inconsistent labels within a split. We retain duplicates to keep the benchmark denominator fixed. This check cannot detect paraphrases.
+
+\subsection{Length and layout}
+Human training texts span 80 to 16,991 words, with a median of 313 and a mean of 607. A single average obscures that upper tail. Dolly shifts in the opposite direction from the human median, rising from 256 words to 353 on validation. A cutoff learned from training can therefore reverse its meaning.
+
+Leading whitespace occurs in 47.0\% of human training texts and 3.0\% of human reviews. Nearly every Cohere text has it in both splits. We retain formatting in the principal pipeline and measure its cost and benefit separately.
+
+\twocolumn
+\section{Methodology}
+\subsection{Preprocessing and representations}
+We normalize line endings from CRLF to LF and apply Unicode NFC. The main pipeline keeps case in the raw text and retains punctuation, line breaks and function words. Stemming could merge stylistically distinct endings. Removing small words could erase differences in pronoun use. We lowercase only in the lexical and recurrent tokenizers. Both split words, punctuation and newline tokens with the same pattern.
+
+\paragraph{TF-IDF.} We fit a 16,000-term vocabulary on training data. A nonzero count $c$ contributes $1+\log c$ before smoothed inverse document frequency weighting and row normalization. Sublinear counts reduce the effect of repeating a word many times. Unigrams avoid matching long phrases tied to a particular topic.
+
+\paragraph{Word2Vec.} We keep 29,998 frequent training tokens plus padding and unknown indices. Each long document supplies the first and last 80 tokens. Short documents are right padded. Unknown tokens account for 2.12\% of nonpadding training positions and 2.84\% on development. A continuous bag-of-words model predicts each center from up to two neighbors on either side. Five negative tokens per target are drawn in proportion to frequency raised to 0.75 \citep{negative}. We train 64-dimensional vectors for two epochs with Adam at 0.015 and batches of 8,192. Mean loss falls from 1.658 to 1.388 across 11,065,426 targets per epoch.
+
+\paragraph{Style.} We compute 156 features including character and word counts, lexical diversity, repeated word sequences, sentence variation, punctuation rates, compression ratio and spacing at both ends. The interior statistics use stripped text. Removing the seven edge columns thus reproduces trimming in this branch. The word-rate group contains 88 manually chosen words and discourse markers.
+
+For neural networks, training means and standard deviations define feature scaling. We clip standardized values to $[-5,5]$. The lexical models need a comparable feature scale and multinomial counts cannot be negative. We split each standardized feature into positive and negative magnitudes, normalize the resulting block and concatenate it with TF-IDF. Raw feature values go into the trees.
+
+\subsection{Classical models}
+Logistic regression learns discriminative weights with an L2 penalty. Multinomial naive Bayes combines class-conditional feature evidence with additive smoothing. Its independence assumption is approximate for normalized text features, especially correlated punctuation counts. Both operate on the same sparse matrices. Random forests average randomized classification trees \citep{forest}. They can express a rule that depends jointly on a length threshold and a particular line ending. We use the style matrix to keep this comparison interpretable.
+
+\subsection{Recurrent architectures}
+Our SimpleRNN uses a tanh transition \citep{elman}. The GRU updates memory through reset and update gates \citep{gru}. The LSTM uses a cell state and separate input, output and forget gates \citep{lstm}. We train a forward and a bidirectional version of each. A backward pass can make the interpretation of an opening depend on what follows \citep{birnn}.
+
+Each network fine-tunes its own copy of the initial Word2Vec table. We concatenate masked mean and maximum states across positions. The mean represents recurring patterns and the maximum can preserve a rare cue. Padding positions are excluded from both reductions, although a backward recurrence can still encounter padding. The classifier has a 128-unit GELU layer, dropout and six logits. Each run uses five epochs, batch size 512, AdamW, cross-entropy and gradient norm clipping at 1.
+
+\subsection{BERT Base}
+We use the cased checkpoint \citep{models} with 12 blocks and 768 hidden dimensions. Its WordPiece input takes up to 47 pieces from each end, with classification and separator tokens. For short inputs we retain the full text once. This window reduces GPU cost at the expense of the middle of long documents.
+
+The frozen version uses masked mean representations from block 12 alone or blocks 4, 8 and 12 together. We standardize these vectors on training data and train a projection and a two-layer classifier for five epochs. BERT's tokenizer removes many whitespace differences. The style channel restores access to those cues.
+
+\twocolumn[{
+\section{Experiment design and development results}
+\centering
+\fig{.92}{tuning}
+\capline{\textbf{Figure 3.} Left, peak development macro F1 per configuration. Right, change after retraining LightGBM with the same settings and removing one or more groups. Each difference is relative to 70.23.}
+}]
+\paragraph{Partial fine-tuning.} A second BERT experiment freezes the first eleven blocks and trains three independent copies of block 12 and a linear classifier. Sharing the prefix permits the same input batches for all copies. Each sees every training document once with a batch size of 48. We apply layer normalization to the pooled vector. We optimize the head at 0.001 with AdamW and vary the block learning rate, dropout and style input. This isolates an affordable form of adaptation on a 4 GB GPU.
+
+\paragraph{Tree extensions.} We fit gradient-boosted trees with LightGBM \citep{boost}. The Surprisal variant adds 21 features from a fixed GPT-2 reference \citep{gpt,gptweights}. They include full byte-pair token count and diversity, plus rank frequencies and summary statistics of token loss, log rank and distance from the largest logit. We score up to 48 alternating targets within the first 97 tokens using only their preceding context. These are samples of predictability, not full-document perplexities.
+
+\paragraph{Selection.} We set seed 440. Each base model has at least three manually specified configurations. For neural runs we retain the epoch with highest validation macro F1. The same criterion selects a configuration, breaking ties by accuracy. We record every setting in Appendix A. Test labels play no part in parameter fitting or model selection.
+
+\paragraph{Lexical follow-up.} Adding style and changing regularization together produced opposite effects for the two lexical models. We therefore ran a fourth setting without style. Holding Bayes smoothing at 0.01, style raises F1 from 51.50 to 77.62. Holding logistic $C$ at 3, it lowers F1 from 76.51 to 74.14. Bayes can accumulate many weak style cues. A linear classifier that already separates reviews by word choice can instead put too much weight on the second feature block.
+
+\paragraph{Sequence comparison.} The token-only GRU reaches 68.64 and the token-only LSTM 70.53, compared with SimpleRNN at 61.31. Gating can preserve information across a 160-token window. With explicit style and width 32, the three scores narrow to 71.65--73.70. Features aggregated over the complete document supply information that the window cannot recover. Bidirectionality helps the ungated model at width 64, from 72.17 to 74.51, but it adds parameters too.
+
+\paragraph{Controlled removals.} Removing length improves the tree by 1.60 points. This agrees with the changes in median length across domains. Removing word rates costs 2.48 points despite overlap in the clouds. Individual word frequencies can still work in combination. Removing both length and whitespace costs 1.26 points. Some size information survives through correlated features such as lexical diversity, so these are effects of named columns rather than complete removal of a concept.

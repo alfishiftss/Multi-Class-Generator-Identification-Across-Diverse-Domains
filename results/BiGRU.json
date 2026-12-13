@@ -1,0 +1,227 @@
+[
+  {
+    "model": "BiGRU",
+    "config": "A",
+    "epoch": 1,
+    "accuracy": 0.5876666666666667,
+    "precision": 0.7339207340432369,
+    "recall": 0.5876666666666667,
+    "f1": 0.5991045088123613,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "A",
+    "epoch": 2,
+    "accuracy": 0.6893333333333334,
+    "precision": 0.7628144716310375,
+    "recall": 0.6893333333333334,
+    "f1": 0.702200159635567,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "A",
+    "epoch": 3,
+    "accuracy": 0.721,
+    "precision": 0.760912115730609,
+    "recall": 0.7210000000000001,
+    "f1": 0.7197697936613269,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "A",
+    "epoch": 4,
+    "accuracy": 0.7186666666666667,
+    "precision": 0.7647990947819204,
+    "recall": 0.7186666666666667,
+    "f1": 0.7213423294015867,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "A",
+    "epoch": 5,
+    "accuracy": 0.6893333333333334,
+    "precision": 0.785657272792796,
+    "recall": 0.6893333333333334,
+    "f1": 0.6919079143196702,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": false
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "B",
+    "epoch": 1,
+    "accuracy": 0.6666666666666666,
+    "precision": 0.7298712733457077,
+    "recall": 0.6666666666666666,
+    "f1": 0.6757004463857216,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "B",
+    "epoch": 2,
+    "accuracy": 0.727,
+    "precision": 0.749306338377866,
+    "recall": 0.727,
+    "f1": 0.7209329535331475,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "B",
+    "epoch": 3,
+    "accuracy": 0.7333333333333333,
+    "precision": 0.7453685762252779,
+    "recall": 0.7333333333333334,
+    "f1": 0.723439818427115,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "B",
+    "epoch": 4,
+    "accuracy": 0.704,
+    "precision": 0.7502855030629055,
+    "recall": 0.7040000000000001,
+    "f1": 0.7105772843463133,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "B",
+    "epoch": 5,
+    "accuracy": 0.7233333333333334,
+    "precision": 0.7398626815120438,
+    "recall": 0.7233333333333333,
+    "f1": 0.7110899695068773,
+    "settings": {
+      "width": 32,
+      "dropout": 0.2,
+      "lr": 0.004,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 1,
+    "accuracy": 0.7113333333333334,
+    "precision": 0.7539281102638392,
+    "recall": 0.7113333333333335,
+    "f1": 0.7179121006523266,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 2,
+    "accuracy": 0.7356666666666667,
+    "precision": 0.7546371880521013,
+    "recall": 0.7356666666666666,
+    "f1": 0.7314718695930313,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 3,
+    "accuracy": 0.743,
+    "precision": 0.7612419071976656,
+    "recall": 0.743,
+    "f1": 0.740840892100849,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 4,
+    "accuracy": 0.7333333333333333,
+    "precision": 0.764331810653259,
+    "recall": 0.7333333333333334,
+    "f1": 0.7356997759998792,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  },
+  {
+    "model": "BiGRU",
+    "config": "C",
+    "epoch": 5,
+    "accuracy": 0.7153333333333334,
+    "precision": 0.7646292503258095,
+    "recall": 0.7153333333333333,
+    "f1": 0.7252685664912729,
+    "settings": {
+      "width": 64,
+      "dropout": 0.35,
+      "lr": 0.003,
+      "style": true
+    }
+  }
+]
