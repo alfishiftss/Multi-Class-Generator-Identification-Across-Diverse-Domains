@@ -5,15 +5,10 @@ CSE440 · Natural Language Processing II · Fall 2026
 
 The question is whether a classifier trained on articles, posts, how-to instructions and abstracts can identify six sources of unseen essays. The official English [Subtask B mirror](https://huggingface.co/datasets/d0rj/SemEval2024-task8/viewer/subtaskB) supplies 71,027 training, 3,000 development and 18,000 test documents. The [organizers' paper](https://aclanthology.org/2024.semeval-1.279.pdf) describes the split in Table 3 and reports prior results in Table 11.
 
-### Team walkthrough
-
-[Recording guide](presentation/CSE440-Recording-Guide.md) | [Printable guide](presentation/CSE440-Recording-Guide.pdf) | [Offline walkthrough](presentation/CSE440-Code-Walkthrough.html) | [Team ZIP](presentation/CSE440-Team-Pack.zip)
-
-Download the HTML file and open it in a browser. Choose your speaker, use the arrow keys to navigate and press **N** for notes. The Python files are in [forensic/](forensic/) and the dataset chart is [figures/corpus.png](figures/corpus.png).
-
 ### Start here
 
 - [View the results and charts](PREVIEW.md) · [Open the executed notebook](GroupNo_ID1_ID2_ID3_ID4.ipynb) · [Read the report](output/pdf/GroupNo_ID1_ID2_ID3_ID4.pdf)
+- Find the Python files in [forensic/](forensic/) and the dataset chart in [figures/corpus.png](figures/corpus.png).
 - Open **GroupNo_ID1_ID2_ID3_ID4.ipynb** to read the executed notebook. All 14 code cells have outputs. Expand the source panels for the implementation. For reruns, keep the notebook with the project files.
 - Read **output/pdf/GroupNo_ID1_ID2_ID3_ID4.pdf** for the seven-page main paper, references, 49 configurations, 15 confusion matrices and 15 full reports. The public copies list the authors. Fill in the group number and student IDs in the filenames for course submission.
 - Inspect **results/tuning.csv**, **results/selection.json** and **results/scores.csv** for the development trials, selected configurations and test comparison. **results/history.csv** contains all epoch scores. **results/classification.csv** and **results/confusion.json** contain class-level evidence.
