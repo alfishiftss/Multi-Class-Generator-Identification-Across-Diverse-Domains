@@ -25,7 +25,7 @@ md("""
 ## Multi-Class Generator Identification Across Diverse Domains
 
 **CSE440 · Natural Language Processing II**  
-Group &nbsp; __________ &emsp; Members and IDs &nbsp; ______________________________________________
+**Authors**  Sadman Rahman | Md Saif Altaf | Md. Monzur Alam | Muhammad Shadman Sakeeb
 
 Can a classifier trained on four genres identify writers of unseen essays? We classify English documents as human, ChatGPT, Cohere, Davinci, BLOOMz or Dolly. A correct human versus machine decision is insufficient here. The generator label must also match.
 

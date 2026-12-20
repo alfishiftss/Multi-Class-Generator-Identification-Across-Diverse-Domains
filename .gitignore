@@ -13,5 +13,6 @@ data/
 *.bbl
 *.out
 *.zip
+!presentation/CSE440-Team-Pack.zip
 .env
 paper/*.pdf
